@@ -214,7 +214,7 @@ img { max-width: 100%; height: auto; }
 .hero {
     height: 85vh; /* Etwas höher für besseren Look */
     min-height: 600px;
-    background-image: url('/img/hero-bg.jpg');
+    background-image: url('../img/hero-bg.jpg');
     background-size: cover;
     background-position: center;
     position: relative;
@@ -412,7 +412,7 @@ img { max-width: 100%; height: auto; }
     padding: 60px 0;
     text-align: center;
     /* Optional: Ein anderes Hintergrundbild für Unterseiten */
-    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('/img/hero-bg.jpg');
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../img/hero-bg.jpg');
     background-size: cover;
     background-position: center;
 }
