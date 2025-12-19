@@ -1,0 +1,787 @@
+/* --- 1. SCHRIFTARTEN LOKAL (TTF VERSION) --- */
+
+/* Regular (400) */
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/assets/fonts/regular.ttf') format('truetype');
+}
+
+/* Semi-Bold (600) */
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('/assets/fonts/semibold.ttf') format('truetype');
+}
+
+/* Bold (700) */
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('/assets/fonts/bold.ttf') format('truetype');
+}
+
+/* Extra-Bold (800) */
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url('/assets/fonts/extrabold.ttf') format('truetype');
+}
+
+/* --- HIER GEHT DEIN NORMALES CSS WEITER --- */
+
+/* --- 1. VARIABLEN & RESET --- */
+:root {
+    --primary-color: #E63946;  /* Akzentfarbe Rot */
+    --primary-hover: #c92a36;
+    --dark-bg: #1A1A1A;        /* Sehr dunkles Grau */
+    --light-bg: #F8F9FA;       /* Hellgrau für Hintergründe */
+    --text-color: #333333;
+    --text-light: #666666;
+    --white: #ffffff;
+    --font-main: 'Inter', sans-serif;
+    --spacing-md: 4rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--text-color);
+    line-height: 1.6;
+    background-color: var(--white);
+    overflow-x: hidden; /* Verhindert seitliches Scrollen auf Mobile */
+}
+
+a { text-decoration: none; color: inherit; transition: 0.3s; }
+ul { list-style: none; }
+img { max-width: 100%; height: auto; }
+
+/* --- 2. LAYOUT KLASSEN --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-padding { padding: var(--spacing-md) 0; }
+.section-bg { background-color: var(--light-bg); }
+
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-title h2 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--dark-bg);
+}
+
+.mt-2 { margin-top: 1.5rem !important; }
+
+/* Buttons General Styles */
+.btn-primary, .btn-outline {
+    display: inline-flex;       /* Flexbox für Zentrierung im Button */
+    justify-content: center;
+    align-items: center;
+    padding: 12px 30px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white) !important;
+    border: 2px solid var(--primary-color); /* Rand damit er gleich groß ist wie Outline */
+}
+
+.btn-primary:hover { 
+    background-color: var(--primary-hover); 
+    border-color: var(--primary-hover);
+    transform: translateY(-2px); 
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--white);
+    color: var(--white);
+}
+
+.btn-outline:hover { 
+    background-color: var(--white); 
+    color: var(--dark-bg); 
+}
+
+/* --- 3. TOP BAR --- */
+.top-bar {
+    background-color: var(--dark-bg);
+    color: #ccc;
+    font-size: 0.85rem;
+    padding: 10px 0;
+    border-bottom: 1px solid #333;
+}
+
+.top-bar-content {
+    display: flex;
+    justify-content: flex-end;
+    gap: 25px;
+}
+
+.info-item i { margin-right: 5px; color: var(--primary-color); }
+
+/* --- 4. HEADER & NAV --- */
+.header {
+    background-color: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid #eee;
+    height: 80px;
+    display: flex;
+    align-items: center;
+}
+
+.header.scrolled {
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    height: 70px;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dark-bg);
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+}
+
+.logo span { color: var(--primary-color); }
+
+.nav-list { display: flex; gap: 30px; align-items: center; }
+
+.nav-link {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--dark-bg);
+    position: relative;
+}
+
+.nav-link:hover, .nav-link.active { color: var(--primary-color); }
+
+/* --- 5. MOBILE HAMBURGER --- */
+.hamburger {
+    display: none;
+    cursor: pointer;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    transition: all 0.3s ease-in-out;
+    background-color: var(--dark-bg);
+}
+
+.hamburger.active .bar:nth-child(2) { opacity: 0; }
+.hamburger.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.hamburger.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* --- 6. HERO SECTION --- */
+.hero {
+    height: 85vh; /* Etwas höher für besseren Look */
+    min-height: 600px;
+    background-image: url('/img/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: var(--white);
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to right, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 100%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    padding-top: 20px;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 25px;
+    font-weight: 800;
+}
+
+.hero p {
+    font-size: 1.25rem;
+    margin-bottom: 35px;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+/* Neuer Container für die Buttons um Wrapping zu kontrollieren */
+.hero-buttons {
+    display: flex;
+    gap: 15px; /* Abstand zwischen den Buttons statt margin-left */
+    flex-wrap: wrap;
+}
+
+/* --- 7. FEATURES --- */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.feature-card {
+    background: var(--white);
+    padding: 40px 30px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+    border: 1px solid #eee;
+}
+
+.feature-card:hover { transform: translateY(-10px); }
+
+.feature-icon {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.feature-card h3 { margin-bottom: 15px; color: var(--dark-bg); }
+.feature-card p { color: var(--text-light); font-size: 0.95rem; }
+
+/* --- 8. TEASER SECTION --- */
+.row-flex {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.text-col { flex: 1; }
+.image-col { flex: 1; }
+
+.check-list li {
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--dark-bg);
+}
+
+.check-list i { color: var(--primary-color); margin-right: 10px; }
+
+.image-placeholder {
+    width: 100%;
+    height: 300px;
+    background-color: #ddd;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    color: #888;
+}
+.image-placeholder i { font-size: 3rem; margin-bottom: 10px; }
+
+/* --- 9. FOOTER --- */
+.footer {
+    background-color: var(--dark-bg);
+    color: #ccc;
+    padding: 60px 0 20px;
+    margin-top: auto;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer h3 {
+    color: var(--white);
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    border-left: 3px solid var(--primary-color);
+    padding-left: 15px;
+}
+
+.footer-col ul li { margin-bottom: 12px; }
+.footer-col ul li a:hover { color: var(--primary-color); padding-left: 5px; }
+
+.footer-bottom {
+    border-top: 1px solid #333;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #777;
+}
+
+/* --- 10. RESPONSIVE MEDIA QUERIES --- */
+@media (max-width: 768px) {
+    /* Top Bar verstecken */
+    .top-bar { display: none; }
+
+    /* Hero Text anpassen */
+    .hero h1 { font-size: 2.2rem; }
+    .hero p { font-size: 1rem; }
+    
+    /* WICHTIG: Buttons auf Mobile untereinander und volle Breite */
+    .hero-buttons {
+        flex-direction: column; /* Stapeln */
+        width: 100%;
+    }
+
+    .btn-primary, .btn-outline {
+        width: 100%; /* Volle Breite */
+        margin-left: 0; /* Sicherheitshalber Reset */
+    }
+
+    /* Layout Spalten stapeln */
+    .row-flex { flex-direction: column; }
+    .image-col { order: -1; } /* Bild nach oben im Teaser */
+
+    /* Menü Logik */
+    .hamburger { display: block; }
+
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        gap: 0;
+        flex-direction: column;
+        background-color: var(--white);
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+        padding: 20px 0;
+    }
+
+    .nav-menu.active { left: 0; }
+
+    .nav-list { flex-direction: column; gap: 0; }
+    .nav-list li { width: 100%; }
+    .nav-link { display: block; padding: 15px 0; width: 100%; }
+    
+    /* Kontakt Button im Menü mobil anpassen */
+    .nav-list .btn-primary {
+        margin-top: 15px;
+        width: 80%; /* Nicht ganz voll breit im Menü sieht besser aus */
+    }
+}
+/* --- NEU: STYLES FÜR UNTERSEITEN & KONTAKT --- */
+
+/* 1. Page Header (Der Banner auf Unterseiten) */
+.page-header {
+    background-color: var(--dark-bg);
+    color: var(--white);
+    padding: 60px 0;
+    text-align: center;
+    /* Optional: Ein anderes Hintergrundbild für Unterseiten */
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('/img/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.page-header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+.text-center { text-align: center; }
+
+/* 2. Kontakt Grid Layout */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Zwei gleich große Spalten */
+    gap: 50px;
+}
+
+/* 3. Kontakt Infos & Icons */
+.info-block {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+
+.info-block i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-right: 20px;
+    margin-top: 5px;
+}
+
+.info-block h4 { margin-bottom: 5px; color: var(--dark-bg); }
+
+/* 4. Map Placeholder (Datenschutzfreundlich) */
+.map-placeholder {
+    background-color: #eee;
+    height: 250px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+.map-placeholder i { font-size: 2rem; color: #888; margin-bottom: 10px; }
+
+/* 5. Formulare (Kontakt & Ankauf) */
+.contact-form-wrapper {
+    background-color: var(--light-bg);
+    padding: 30px;
+    border-radius: 8px;
+}
+
+.form-group { margin-bottom: 20px; }
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.contact-form input, 
+.contact-form textarea, 
+.contact-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.contact-form input:focus, 
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.form-check {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+}
+
+.form-check input { width: auto; margin-right: 10px; margin-top: 4px; }
+
+.full-width { width: 100%; }
+
+/* Mobile Anpassung für Kontakt */
+@media (max-width: 768px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+}
+/* --- DSGVO MAP STYLES --- */
+.map-container {
+    position: relative;
+    width: 100%;
+    height: 350px; /* Höhe der Karte */
+    background-color: #eee;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 30px;
+}
+
+/* Das Overlay mit dem Button */
+.map-placeholder-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: #f0f0f0;
+    /* Optional: Hintergrundbild einer Karte hier einfügen */
+    /* background-image: url('../img/map-preview.jpg'); background-size: cover; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2; /* Liegt oben */
+    text-align: center;
+    padding: 20px;
+}
+
+.placeholder-content h3 { margin: 10px 0; color: var(--dark-bg); }
+.placeholder-content p { font-size: 0.85rem; color: #666; margin-bottom: 15px; max-width: 300px; margin-left: auto; margin-right: auto;}
+.map-icon { font-size: 3rem; color: #ccc; }
+
+/* Der Iframe (Initial unsichtbar oder leer) */
+#map-iframe {
+    position: relative;
+    z-index: 1;
+}
+/* --- WHATSAPP BUTTON --- */
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25d366; /* WhatsApp Grün */
+    color: #FFF;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s;
+}
+
+.whatsapp-float:hover {
+    background-color: #128C7E;
+    transform: scale(1.1);
+    color: #fff;
+}
+
+/* Pulsierender Effekt (optional) */
+@keyframes pulse-green {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+.whatsapp-float {
+    animation: pulse-green 2s infinite;
+}
+
+/* --- FORMULAR ERWEITERUNGEN --- */
+
+/* Dropdowns stylen */
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1rem;
+    background-color: #fff;
+    cursor: pointer;
+    appearance: none; /* Entfernt Standard-Pfeil (Browser abhängig) */
+    /* Custom Pfeil hinzufügen */
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1em;
+}
+
+select:disabled {
+    background-color: #f5f5f5;
+    color: #999;
+    cursor: not-allowed;
+}
+
+/* File Upload stylen */
+.file-input {
+    background-color: white;
+    padding: 10px;
+}
+/* Kleiner Trick für bessere Datei-Input Optik in Chrome/Edge */
+input[type="file"]::file-selector-button {
+    margin-right: 20px;
+    border: none;
+    background: var(--dark-bg);
+    padding: 10px 20px;
+    border-radius: 4px;
+    color: #fff;
+    cursor: pointer;
+    transition: background .2s ease-in-out;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background: var(--primary-color);
+}
+/* --- FEHLERMELDUNGEN (Validation) --- */
+
+/* Roter Rahmen bei Fehler */
+.input-error {
+    border-color: #E63946 !important; /* Unser Rot */
+    background-color: #fff8f8;
+}
+
+/* Der Text unter dem Feld */
+.error-message {
+    color: #E63946;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    display: block;
+    font-weight: 600;
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- NEU: STATISTIK BAR --- */
+.stats-bar {
+    background-color: var(--dark-bg);
+    color: var(--white);
+    padding: 40px 0;
+    margin-top: -5px; /* Zieht es optisch direkt an den Hero ran */
+}
+
+.stats-grid {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #ccc;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- NEU: TOP BAR BUTTON --- */
+.top-bar-btn {
+    background: none;
+    border: none;
+    color: #ccc;
+    font-family: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.3s;
+}
+
+.top-bar-btn:hover {
+    color: var(--white);
+    text-decoration: underline;
+}
+
+.top-bar-btn i {
+    margin-right: 5px;
+    color: var(--primary-color);
+}
+
+/* --- NEU: MODAL (POPUP) --- */
+.modal {
+    display: none; /* Standardmäßig versteckt */
+    position: fixed;
+    z-index: 3000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6); /* Dunkler Hintergrund */
+    backdrop-filter: blur(5px); /* Unschärfe Effekt */
+    animation: fadeIn 0.3s;
+}
+
+.modal.show {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: slideUp 0.3s;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.close-modal:hover { color: var(--primary-color); }
+
+.modal-header {
+    text-align: center;
+    margin-bottom: 25px;
+    color: var(--dark-bg);
+}
+
+.modal-header i { font-size: 2rem; color: var(--primary-color); margin-bottom: 10px; }
+.modal-header h3 { margin: 0; font-size: 1.5rem; }
+
+.hours-list { margin-bottom: 25px; }
+
+.hours-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    color: var(--text-color);
+}
+
+.hours-row.closed { color: #999; }
+.hours-row:last-child { border-bottom: none; }
+
+.modal-note {
+    font-size: 0.85rem;
+    color: #777;
+    text-align: center;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+/* Animationen */
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
